@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:notebook/screens/main_shell.dart';
 import 'package:notebook/theme/app_colors.dart';
 import 'package:notebook/theme/app_theme.dart';
 import 'package:notebook/widgets/coral_accent_pill.dart';
@@ -38,8 +39,10 @@ class _LoginScreenState extends State<LoginScreen> {
       return;
     }
 
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text('Welcome back, $email!')));
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (_) => const MainShell()),
+    );
   }
 
   @override
@@ -123,6 +126,8 @@ class _LoginScreenState extends State<LoginScreen> {
           //   Pressing done submits the form
           suffixIcon: GestureDetector(
             onTap: () => setState(() => _hidePassword = !_hidePassword),
+            // HitTestBehavior.opaque used here so that tapping anywhere inside the widget's box works,
+            // even on empty/ transparent space
             behavior: HitTestBehavior.opaque,
             child: Padding(
               padding: const EdgeInsets.all(4),
@@ -139,6 +144,23 @@ class _LoginScreenState extends State<LoginScreen> {
         const SizedBox(height: 16),
 
         _buildOptionsRow(),
+        const SizedBox(height: 24),
+        SizedBox(
+          width: double.infinity,
+          height: 44,
+          child: ElevatedButton(
+            onPressed: _onSignIn,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.crimson,
+              foregroundColor: Colors.white,
+              elevation: 0,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+            ),
+            child: Text('Sign in', style: AppTheme.buttonLinks),
+          ),
+        ),
       ],
     );
   }
@@ -148,6 +170,11 @@ class _LoginScreenState extends State<LoginScreen> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         GestureDetector(
+          /*
+          * onTap: Runs when the user taps the widget
+          * If _rememberMe as false, it becomes true (checked)
+          * If _rememberMe was true, it becomes false (unchecked)
+          * */
           onTap: () => setState(() => _rememberMe = !_rememberMe),
           child: Row(
             children: [
@@ -192,15 +219,18 @@ class _LoginScreenState extends State<LoginScreen> {
       padding: EdgeInsets.only(top: 24),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
-        children: [Text("Don't have an account? ", style: AppTheme.subtitle),
-        GestureDetector(
-          onTap: () {
-            // TODO: Navigate to Create Account screen
-          },
-          child: Text(
-            'Create one', style: AppTheme.buttonLinks.copyWith(color: AppColors.crimson),
+        children: [
+          Text("Don't have an account? ", style: AppTheme.subtitle),
+          GestureDetector(
+            onTap: () {
+              // TODO: Navigate to Create Account screen
+            },
+            child: Text(
+              'Create one',
+              style: AppTheme.buttonLinks.copyWith(color: AppColors.crimson),
+            ),
           ),
-        )],
+        ],
       ),
     );
   }
