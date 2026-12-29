@@ -17,7 +17,7 @@ class MyApp extends StatelessWidget {
       title: 'puggyNote',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
-      home: const LoginScreen(),
+      home: const MainShell(),
 
     );
   }
