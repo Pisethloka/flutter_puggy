@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:notebook/screens/login_screen.dart';
 import 'package:notebook/screens/main_shell.dart';
+import 'package:notebook/screens/notebook_screen.dart';
 import 'package:notebook/theme/app_theme.dart';
 
 void main() {
@@ -16,7 +17,7 @@ class MyApp extends StatelessWidget {
       title: 'puggyNote',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
-      home: const MainShell(),
+      home: const LoginScreen(),
 
     );
   }
