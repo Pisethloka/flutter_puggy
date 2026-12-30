@@ -21,8 +21,8 @@ class AppTheme {
     color: AppColors.ink,
   );
   static final noteTitle = GoogleFonts.inter(
-    fontSize: 16,
-    fontWeight: FontWeight.w500,
+    fontSize: 18,
+    fontWeight: FontWeight.w600,
     height: 22 / 16,
     color: AppColors.ink,
   );
@@ -39,14 +39,14 @@ class AppTheme {
     letterSpacing: 0.1,
   );
   static final subtitle = GoogleFonts.inter(
-    fontSize: 13,
+    fontSize: 14,
     height: 20 / 13,
     fontWeight: FontWeight.w500,
     color: AppColors.muted,
   );
   static final label = GoogleFonts.inter(
     fontSize: 12,
-    fontWeight: FontWeight.w400,
+    fontWeight: FontWeight.w500,
     height: 16 / 12,
     letterSpacing: 0.2,
     color: AppColors.muted,

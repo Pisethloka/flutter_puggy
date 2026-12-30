@@ -54,16 +54,10 @@ class NoteListItem extends StatelessWidget {
 
             //   Optional coral dot + crimson category tag
             if (showCategory) ...[
+              const SizedBox(height: 8),
               Row(
                 children: [
-                  Container(
-                    width: 6,
-                    height: 6,
-                    decoration: const BoxDecoration(
-                      color: AppColors.coral,
-                      shape: BoxShape.circle,
-                    ),
-                  ),
+                  Icon(note.category.icon, size: 16, color: AppColors.coral),
                   const SizedBox(width: 6),
                   Text(
                     note.category.label,

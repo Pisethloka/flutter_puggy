@@ -1,13 +1,15 @@
+import 'package:flutter/material.dart';
 /// Categories shown in the Home filter bar and on each note card.
 /// Enhanced enums in Dart let us attach a display [label] to each value.
 enum NoteCategory {
-  personal('Personal'),
-  journal('Journal'),
-  studio('Studio'),
-  reading('Reading');
+  personal('Personal', Icons.person_outline),
+  journal('Journal', Icons.edit_note),
+  studio('Studio', Icons.palette_outlined),
+  reading('Reading', Icons.menu_book_outlined);
 
   final String label;
-  const NoteCategory(this.label);
+  final IconData icon;
+  const NoteCategory(this.label, this.icon);
 }
 
 /// Immutable data model for a single notebook entry.
@@ -41,7 +43,7 @@ class Note {
       title: title ?? this.title,
       content: content ?? this.content,
       category: category ?? this.category,
-      updatedAt: updateAt ?? this.updatedAt,
+      updatedAt: updateAt ?? updatedAt,
     );
   }
 
@@ -81,7 +83,7 @@ class Note {
   }
 
   /// Single-line preview with newlines collapsed so list items stay neat.
-  String get preview => content.replaceAll(RegExp(r'\s+'), '').trim();
+  String get preview => content.replaceAll(RegExp(r'\s+'), ' ').trim();
 }
 
 /// Starter notes taken directly from your Figcraft design so every screen

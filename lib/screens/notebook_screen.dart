@@ -5,6 +5,7 @@ import 'package:notebook/theme/app_theme.dart';
 import 'package:notebook/widgets/category_filter_bar.dart';
 import 'package:notebook/widgets/coral_accent_pill.dart';
 import 'package:notebook/widgets/coral_wave_header.dart';
+import 'package:notebook/widgets/note_list_item.dart';
 
 class NotebookScreen extends StatefulWidget {
   final VoidCallback onSearchTap;
@@ -18,9 +19,7 @@ class NotebookScreen extends StatefulWidget {
 class _NotebookScreenState extends State<NotebookScreen> {
   /// Starter notes from our model, later we'll lift this into shared state
   final List<Note> _notes = createSeedNotes();
-  NoteCategory? _selectedCategory;
-
-  /// null = "All"
+  NoteCategory? _selectedCategory; // null = "All"
 
   /// Notes filtered by whichever tab is active in CategoryFilterBar
   List<Note> get _filteredNotes {
@@ -56,12 +55,45 @@ class _NotebookScreenState extends State<NotebookScreen> {
               });
             },
           ),
+          const SizedBox(height: 4),
+          const Divider(
+            height: 1,
+            thickness: 1,
+            indent: 24,
+            endIndent: 24,
+            color: AppColors.border,
+          ),
+          //   Expanded gives ListView the remaining screen height so it can scroll
+          Expanded(
+            child: ListView.separated(
+              padding: const EdgeInsets.fromLTRB(24, 0, 24, 88),
+              itemCount: notes.length,
+              separatorBuilder: (_, __) => const Divider(
+                height: 5,
+                thickness: 1,
+                color: AppColors.border,
+              ),
+              itemBuilder: (context, index) {
+                final note = notes[index];
+                return NoteListItem(
+                  note: note,
+                  showCategory: true,
+                  onTap: () {
+                    //   Next block: this will open NoteEditorScreen
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text('Opened: ${note.title}')),
+                    );
+                  },
+                );
+              },
+            ),
+          ),
         ],
       ),
     );
   }
 
-  /// Greeting, "Your notebook.", coral pill + entry count, and search shortcut.
+  /// Header for Notes
   Widget _buildHeader(int entryCount) {
     final label = entryCount == 1 ? '1 entry' : '$entryCount entries';
 
@@ -75,6 +107,8 @@ class _NotebookScreenState extends State<NotebookScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(_greeting, style: AppTheme.subtitle),
+              const SizedBox(height: 8),
+              Text('Your notebook.', style: AppTheme.h1),
               const SizedBox(height: 8),
               Row(
                 children: [
@@ -109,7 +143,7 @@ class _NotebookScreenState extends State<NotebookScreen> {
           foregroundColor: Colors.white,
           elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 16),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         ),
       ),
     );
